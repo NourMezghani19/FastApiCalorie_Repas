@@ -1,0 +1,19 @@
+import os
+
+data_path = "data/archive (1)/food-101/food-101/images"
+
+if os.path.exists(data_path):
+    # Filtrer uniquement les vrais dossiers (ignore .DS_Store et fichiers)
+    categories = [
+        d for d in os.listdir(data_path)
+        if os.path.isdir(os.path.join(data_path, d))
+    ]
+    
+    print(f"Nombre de categories : {len(categories)}")
+    print(f"Exemples : {categories[:5]}")
+    
+    exemple = categories[0]
+    images = os.listdir(f"{data_path}/{exemple}")
+    print(f"Images dans '{exemple}' : {len(images)}")
+else:
+    print("ERREUR : dossier introuvable, vérifie le chemin")
